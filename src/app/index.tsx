@@ -1,98 +1,174 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
 
 export default function HomeScreen() {
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <ScrollView style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.title}>Minha rotina ☀️</Text>
+        <Text style={styles.subtitle}>Vamos começar nosso dia!</Text>
+      </View>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+      <View style={styles.progress}>
+        <Text style={styles.progressText}>Minhas atividades</Text>
+        <Text style={styles.progressCount}>0 de 3 concluídas</Text>
+      </View>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+      <View style={styles.task}>
+        <Text style={styles.time}>08:00</Text>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+        <Image
+          source={require("../../assets/images/escovando_os_dentes.png")}
+          style={styles.image}
+        />
+
+        <Text style={styles.taskTitle}>Escovar os dentes</Text>
+        <Text style={styles.description}>
+          Vamos deixar os dentinhos limpinhos!
+        </Text>
+        <View style={styles.button}>
+          <Text style={styles.buttonText}>✓ Tarefa concluída</Text>
+        </View>
+      </View>
+
+      <View style={styles.task}>
+        <Text style={styles.time}>08:15</Text>
+        <Image
+          source={require("../../assets/images/café_da_manhã.png")}
+          style={styles.image}
+        />
+
+        <Text style={styles.taskTitle}>Tomar café da manhã</Text>
+        <Text style={styles.description}>Vamos tomar um café gostoso!</Text>
+        <View style={styles.button}>
+          <Text style={styles.buttonText}>✓ Tarefa concluída</Text>
+        </View>
+      </View>
+
+      <View style={styles.task}>
+        <Text style={styles.time}>08:45</Text>
+        <Image
+          source={require("../../assets/images/dever_de_casa.png")}
+          style={styles.image}
+        />
+
+        <Text style={styles.taskTitle}>Dever de Casa</Text>
+        <Text style={styles.description}>Vamos fazer a tarefinha!</Text>
+        <View style={styles.button}>
+          <Text style={styles.buttonText}>✓ Tarefa concluída</Text>
+        </View>
+      </View>
+
+      <View style={styles.task}>
+        <Text style={styles.time}>09:30</Text>
+        <Image
+          source={require("../../assets/images/brincar.png")}
+          style={styles.image}
+        />
+
+        <Text style={styles.taskTitle}>Brincar</Text>
+        <Text style={styles.description}>Hora de Brincar!</Text>
+        <View style={styles.button}>
+          <Text style={styles.buttonText}>✓ Tarefa concluída</Text>
+        </View>
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    backgroundColor: "#F4F7F2",
+    padding: 20,
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+
+  header: {
+    marginTop: 40,
+    marginBottom: 25,
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
+
   title: {
-    textAlign: 'center',
+    fontSize: 28,
+    fontWeight: "bold",
+    color: "#355B49",
   },
-  code: {
-    textTransform: 'uppercase',
+
+  subtitle: {
+    fontSize: 16,
+    color: "#718477",
+    marginTop: 8,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+
+  progress: {
+    backgroundColor: "#FFFFFF",
+    padding: 18,
+    borderRadius: 16,
+    marginBottom: 20,
+  },
+
+  progressText: {
+    fontSize: 17,
+    fontWeight: "bold",
+    color: "#355B49",
+  },
+
+  progressCount: {
+    fontSize: 14,
+    color: "#718477",
+    marginTop: 8,
+  },
+
+  task: {
+    backgroundColor: "#FFFFFF",
+    padding: 20,
+    borderRadius: 20,
+    marginBottom: 18,
+    alignItems: "center",
+  },
+
+  time: {
+    fontSize: 16,
+    fontWeight: "bold",
+    color: "#E49B54",
+  },
+
+  image: {
+    width: 200,
+    height: 200,
+    resizeMode: "contain",
+    marginVertical: 15,
+  },
+
+  illustration: {
+    fontSize: 65,
+    marginVertical: 15,
+  },
+
+  taskTitle: {
+    fontSize: 21,
+    fontWeight: "bold",
+    color: "#355B49",
+  },
+
+  description: {
+    fontSize: 14,
+    color: "#718477",
+    marginTop: 8,
+    textAlign: "center",
+  },
+
+  button: {
+    backgroundColor: "#DDEFE0",
+    padding: 14,
+    borderRadius: 12,
+    marginTop: 18,
+    width: "100%",
+    alignItems: "center",
+  },
+
+  buttonText: {
+    color: "#356B46",
+    fontWeight: "bold",
+    fontSize: 15,
   },
 });
