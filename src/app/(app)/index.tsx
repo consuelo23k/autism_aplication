@@ -46,7 +46,7 @@ function useNow() {
 
 export default function RoutineScreen() {
   const { profile, logout } = useAuth();
-  const { loaded, done, markDone, reset } = useDailyProgress();
+  const { loaded, done, sequence, markDone, restart } = useDailyProgress();
   const [pinAction, setPinAction] = useState<PinAction>(null);
   const [notifDenied, setNotifDenied] = useState(false);
   // Botão de teste: trava a tela no café da manhã, sem mexer no progresso do dia.
@@ -62,10 +62,15 @@ export default function RoutineScreen() {
     return nowMinutes >= start && nowMinutes < end;
   });
   const inWindow: Task | undefined = TASKS[windowIndex];
-  const current = inWindow && !done.includes(inWindow.id) ? inWindow : undefined;
-  const next: Task | undefined = TASKS.find(
-    (t) => toMinutes(t.time) > nowMinutes && !done.includes(t.id),
-  );
+  // Em sequência (depois de "Recomeçar rotina"), a atual é a primeira ainda não feita.
+  const current = sequence
+    ? TASKS.find((t) => !done.includes(t.id))
+    : inWindow && !done.includes(inWindow.id)
+      ? inWindow
+      : undefined;
+  const next: Task | undefined = sequence
+    ? undefined
+    : TASKS.find((t) => toMinutes(t.time) > nowMinutes && !done.includes(t.id));
   const allDone = done.length >= TASKS.length;
   const lockedTask: Task | undefined = testLock ? TEST_TASK : loaded ? current : undefined;
   const locked = !!lockedTask;
@@ -88,7 +93,7 @@ export default function RoutineScreen() {
       if (testLock) setTestLock(false);
       else if (current) markDone(current.id);
     }
-    if (pinAction === 'restart') reset();
+    if (pinAction === 'restart') restart();
     setPinAction(null);
   };
 
