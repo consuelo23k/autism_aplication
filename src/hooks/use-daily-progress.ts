@@ -3,7 +3,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 
 const PROGRESS_KEY = 'daily_progress';
 
-type Saved = { date: string; done: string[] };
+/** sequence: depois de "Recomeçar rotina", as tarefas seguem em ordem, sem olhar o relógio. */
+type Saved = { date: string; done: string[]; sequence?: boolean };
 
 /** Data local (AAAA-MM-DD); toISOString usaria UTC e viraria o dia às 21h no Brasil. */
 const today = () => {
@@ -30,14 +31,20 @@ export function useDailyProgress() {
     SecureStore.setItemAsync(PROGRESS_KEY, JSON.stringify(next)).catch(() => {});
   }, []);
 
-  // Se o progresso salvo é de outro dia, vale como vazio.
-  const done = useMemo(() => (saved.date === today() ? saved.done : []), [saved]);
+  // Se o progresso salvo é de outro dia, vale como vazio (e volta a seguir os horários).
+  const isToday = saved.date === today();
+  const done = useMemo(() => (isToday ? saved.done : []), [isToday, saved]);
+  const sequence = isToday && !!saved.sequence;
 
   const markDone = useCallback(
-    (id: string) => persist({ date: today(), done: [...done, id] }),
-    [done, persist],
+    (id: string) => persist({ date: today(), done: [...done, id], sequence }),
+    [done, sequence, persist],
   );
-  const reset = useCallback(() => persist({ date: today(), done: [] }), [persist]);
+  /** Zera o dia e começa a rotina em sequência, a partir da primeira tarefa. */
+  const restart = useCallback(
+    () => persist({ date: today(), done: [], sequence: true }),
+    [persist],
+  );
 
-  return { loaded, done, markDone, reset };
+  return { loaded, done, sequence, markDone, restart };
 }
