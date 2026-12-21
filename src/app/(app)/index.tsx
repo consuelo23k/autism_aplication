@@ -16,6 +16,7 @@ import { useAuth } from '@/context/auth';
 import { TASKS, type Task } from '@/data/tasks';
 import { useDailyProgress } from '@/hooks/use-daily-progress';
 import { scheduleTaskReminders } from '@/lib/notifications';
+import { startLockTask, stopLockTask } from '../../../modules/lock-task';
 
 type PinAction = 'complete' | 'restart' | null;
 
@@ -75,6 +76,11 @@ export default function RoutineScreen() {
       .then((ok) => setNotifDenied(!ok))
       .catch(() => setNotifDenied(true));
   }, [profile?.childName]);
+
+  // Bloqueio real no Android: fixa a tela enquanto há atividade e solta depois do PIN.
+  useEffect(() => {
+    (locked ? startLockTask() : stopLockTask()).catch(() => {});
+  }, [locked]);
 
   // No Android, o botão "voltar" não sai do app enquanto há atividade.
   useEffect(() => {
@@ -138,8 +144,8 @@ export default function RoutineScreen() {
           <Pressable
             onPress={() => setTestLock(true)}
             style={styles.testButton}
-            accessibilityLabel="Testar bloqueio">
-            <Text style={styles.testButtonText}>🔒 Testar bloqueio</Text>
+            accessibilityLabel="Bloquear agora">
+            <Text style={styles.testButtonText}>🔒 Bloquear agora</Text>
           </Pressable>
           <Pressable onPress={logout} style={styles.logout} accessibilityLabel="Sair">
             <Text style={styles.logoutText}>Sair</Text>
