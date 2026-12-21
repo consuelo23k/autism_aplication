@@ -11,6 +11,7 @@ import {
   View,
 } from 'react-native';
 
+import { ActivitiesModal } from '@/components/activities-modal';
 import { PinModal } from '@/components/pin-modal';
 import { useAuth } from '@/context/auth';
 import { TASKS, type Task } from '@/data/tasks';
@@ -49,6 +50,7 @@ export default function RoutineScreen() {
   const { loaded, done, sequence, markDone, restart } = useDailyProgress();
   const [pinAction, setPinAction] = useState<PinAction>(null);
   const [notifDenied, setNotifDenied] = useState(false);
+  const [showActivities, setShowActivities] = useState(false);
   // Botão de teste: trava a tela no café da manhã, sem mexer no progresso do dia.
   const [testLock, setTestLock] = useState(false);
   const now = useNow();
@@ -154,15 +156,30 @@ export default function RoutineScreen() {
         <Text style={styles.subtitle}>Vamos começar nosso dia!</Text>
       </View>
 
-      <View style={styles.progress}>
-        <Text style={styles.progressText}>Minhas atividades</Text>
+      <Pressable
+        onPress={() => setShowActivities(true)}
+        accessibilityRole="button"
+        accessibilityLabel="Ver minhas atividades"
+        style={({ pressed }) => [styles.progress, pressed && styles.pressed]}>
+        <View style={styles.progressHeader}>
+          <Text style={styles.progressText}>Minhas atividades</Text>
+          <Text style={styles.progressLink}>Ver todas ›</Text>
+        </View>
         <Text style={styles.progressCount}>
           {done.length} de {TASKS.length} concluídas
         </Text>
         <View style={styles.progressBar}>
           <View style={[styles.progressFill, { width: `${(done.length / TASKS.length) * 100}%` }]} />
         </View>
-      </View>
+      </Pressable>
+
+      <ActivitiesModal
+        visible={showActivities}
+        tasks={TASKS}
+        done={done}
+        currentId={current?.id}
+        onClose={() => setShowActivities(false)}
+      />
 
       {notifDenied && (
         <Text style={styles.warning}>
@@ -258,7 +275,9 @@ const styles = StyleSheet.create({
   title: { fontSize: 28, fontWeight: 'bold', color: '#355B49' },
   subtitle: { fontSize: 16, color: '#718477', marginTop: 8 },
   progress: { backgroundColor: '#FFFFFF', padding: 18, borderRadius: 16, marginBottom: 20 },
+  progressHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   progressText: { fontSize: 17, fontWeight: 'bold', color: '#355B49' },
+  progressLink: { fontSize: 14, fontWeight: 'bold', color: '#E49B54' },
   progressCount: { fontSize: 14, color: '#718477', marginTop: 8 },
   progressBar: {
     height: 10,
