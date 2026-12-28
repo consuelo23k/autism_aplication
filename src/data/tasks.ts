@@ -6,6 +6,7 @@ export type Task = {
   title: string;
   description: string;
   image: ImageSourcePropType;
+  capa?: ImageSourcePropType;
 };
 
 export const TASKS: Task[] = [
@@ -23,12 +24,20 @@ export const TASKS: Task[] = [
     description: "Vamos tomar um café gostoso!",
     image: require("@/assets/images/café_da_manhã.png"),
   },
+
   {
     id: "dever",
     time: "08:45",
     title: "Dever de Casa",
     description: "Vamos fazer a tarefinha!",
     image: require("@/assets/images/dever_de_casa.png"),
+  },
+  {
+    id: "Brincar",
+    time: "08:45",
+    title: "Brincar",
+    description: "Hora de Bricar!",
+    image: require("@/assets/images/brincar.png"),
   },
   {
     id: "guardar",
@@ -56,7 +65,8 @@ export const TASKS: Task[] = [
     time: "12:00",
     title: "Almoçar",
     description: "Hora de comer!",
-    image: require("@/assets/images/almocar.png"),
+    image: require("@/assets/videos/vamos_comer.mp4"),
+    capa: require("@/assets/images/almocar.png"),
   },
   {
     id: "escola",
@@ -64,5 +74,33 @@ export const TASKS: Task[] = [
     title: "Ir para a escola",
     description: "Hora da escola!",
     image: require("@/assets/images/ir_para_escola.png"),
+  },
+  {
+    id: "Banho",
+    time: "18:30",
+    title: "Banho da noite",
+    description: "Vamos tomar banho!",
+    image: require("@/assets/images/banhodanoite.png"),
+  },
+  {
+    id: "Pijama",
+    time: "18:45",
+    title: "Vestir o pijama",
+    description: "Vamos colocar o pijama!",
+    image: require("@/assets/images/vestirpijama.png"),
+  },
+  {
+    id: "Jantar",
+    time: "19:00",
+    title: "Jantar em familia",
+    description: "Vamos comer!",
+    image: require("@/assets/images/jantaremfamilia.png"),
+  },
+  {
+    id: "Dormir",
+    time: "21:00",
+    title: "Hora de dormir",
+    description: "Vamos dormir!",
+    image: require("@/assets/images/horadedormir.png"),
   },
 ];
