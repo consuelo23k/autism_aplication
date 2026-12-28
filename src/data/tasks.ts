@@ -11,11 +11,12 @@ export type Task = {
 
 export const TASKS: Task[] = [
   {
-    id: "dentes",
+    id: "Dentes",
     time: "08:00",
     title: "Escovar os dentes",
-    description: "Vamos deixar os dentinhos limpinhos!",
-    image: require("@/assets/images/escovando_os_dentes.png"),
+    description: "vamos deixar os dentes limpinhos!",
+    image: require("@/assets/videos/escovandoosdentes.mp4"),
+    capa: require("@/assets/images/escovando_os_dentes.png"),
   },
   {
     id: "cafe",
@@ -44,14 +45,16 @@ export const TASKS: Task[] = [
     time: "11:00",
     title: "Guardar os brinquedos",
     description: "Hora de guardar os brinquedos!",
-    image: require("@/assets/images/guardar_os_brinquedos.png"),
+    image: require("@/assets/videos/guardarosbrinquedos.mp4"),
+    capa: require("@/assets/images/guardar_os_brinquedos.png"),
   },
   {
     id: "banho",
     time: "11:20",
     title: "Tomar banho",
     description: "Hora de tomar banho!",
-    image: require("@/assets/images/tomar_banho.png"),
+    image: require("@/assets/videos/tomarbanho.mp4"),
+    capa: require("@/assets/images/tomar_banho.png"),
   },
   {
     id: "roupa",
@@ -80,7 +83,8 @@ export const TASKS: Task[] = [
     time: "18:30",
     title: "Banho da noite",
     description: "Vamos tomar banho!",
-    image: require("@/assets/images/banhodanoite.png"),
+    image: require("@/assets/videos/tomarbanho.mp4"),
+    capa: require("@/assets/images/banhodanoite.png"),
   },
   {
     id: "Pijama",
